@@ -1,3 +1,4 @@
+// Referencia a la pantalla y memoria de la calculadora
 const pantalla = document.querySelector("#pantalla");
 
 let valorActual = "0";
@@ -5,10 +6,12 @@ let valorAnterior = null;
 let operador = null;
 let esperandoNumero = false;
 
+// Muestra en pantalla el valor guardado
 function actualizarPantalla() {
   pantalla.value = valorActual;
 }
 
+// Añade un dígito al número que se está escribiendo
 function introducirNumero(numero) {
   if (esperandoNumero) {
     valorActual = numero;
@@ -19,6 +22,7 @@ function introducirNumero(numero) {
   actualizarPantalla();
 }
 
+// Añade el punto decimal si aún no hay uno
 function introducirDecimal() {
   if (esperandoNumero) {
     valorActual = "0.";
@@ -29,6 +33,7 @@ function introducirDecimal() {
   actualizarPantalla();
 }
 
+// Motor de cálculo: devuelve null si se divide entre cero
 function calcular(a, b, op) {
   switch (op) {
     case "+": return a + b;
@@ -39,6 +44,7 @@ function calcular(a, b, op) {
   }
 }
 
+// Guarda el primer número y el operador elegido
 function elegirOperador(nuevoOperador) {
   const numeroActual = parseFloat(valorActual);
 
@@ -56,6 +62,7 @@ function elegirOperador(nuevoOperador) {
   esperandoNumero = true;
 }
 
+// Calcula el resultado final al pulsar =
 function igual() {
   if (operador === null || valorAnterior === null) return;
 
@@ -69,6 +76,7 @@ function igual() {
   actualizarPantalla();
 }
 
+// Reinicia la calculadora
 function limpiar() {
   valorActual = "0";
   valorAnterior = null;
@@ -77,6 +85,7 @@ function limpiar() {
   actualizarPantalla();
 }
 
+// Borra el último dígito escrito
 function borrar() {
   if (esperandoNumero) return;
   valorActual = valorActual.length > 1 ? valorActual.slice(0, -1) : "0";
@@ -91,6 +100,7 @@ function mostrarError() {
   actualizarPantalla();
 }
 
+// Clics en el teclado: un solo escuchador para todos los botones
 document.querySelector(".teclas").addEventListener("click", (evento) => {
   const boton = evento.target.closest("button");
   if (!boton) return;
@@ -109,6 +119,8 @@ document.querySelector(".teclas").addEventListener("click", (evento) => {
     borrar();
   }
 });
+
+// Soporte de teclado físico
 document.addEventListener("keydown", (evento) => {
   const tecla = evento.key;
 
